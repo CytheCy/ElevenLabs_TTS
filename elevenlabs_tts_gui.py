@@ -344,8 +344,14 @@ class ElevenLabsTTSApp(tk.Tk):
         self.style.configure("TLabel", background=bg, foreground=fg)
         self.style.configure("TButton", background=surface, foreground=fg, bordercolor=border, padding=(8, 4))
         self.style.map("TButton", background=[("active", hover), ("pressed", accent)], foreground=[("disabled", muted)])
-        self.style.configure("TEntry", fieldbackground=field, foreground=fg, insertcolor=fg, bordercolor=border)
+        self.style.configure("TEntry", fieldbackground=field, foreground=fg, insertcolor=fg, bordercolor=border,
+                             selectbackground=palette["selection"], selectforeground=fg)
         self.style.map("TEntry", fieldbackground=[("disabled", surface)], foreground=[("disabled", muted)])
+        # Tk's file and folder dialogs draw their file list with Treeview colors.
+        self.style.configure("Treeview", background=field, fieldbackground=field, foreground=fg,
+                             bordercolor=border)
+        self.style.map("Treeview", background=[("selected", palette["selection"])],
+                       foreground=[("selected", fg)])
         self.style.configure("TCombobox", fieldbackground=field, background=surface, foreground=fg,
                              arrowcolor=fg, bordercolor=border)
         self.style.map("TCombobox", fieldbackground=[("readonly", field)], selectbackground=[("readonly", field)],
